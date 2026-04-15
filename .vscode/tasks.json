@@ -1,0 +1,109 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "git-commit-project",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"config",
+				"user.name",
+				"Mayank Dash"
+			]
+		},
+		{
+			"label": "git-config-email",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"config",
+				"user.email",
+				"mayankdash@users.noreply.github.com"
+			]
+		},
+		{
+			"label": "git-add-all",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"-A"
+			]
+		},
+		{
+			"label": "git-remove-lock",
+			"type": "shell",
+			"command": "rm",
+			"args": [
+				"-f",
+				".git/index.lock"
+			]
+		},
+		{
+			"label": "git-add-all-retry",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"-A"
+			]
+		},
+		{
+			"label": "git-commit",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"Initial project upload"
+			]
+		},
+		{
+			"label": "git-check-lock-owner",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"ls -l .git/index.lock 2>/dev/null || true; lsof .git/index.lock 2>/dev/null || true; ps aux | grep '[g]it' | head -20"
+			]
+		},
+		{
+			"label": "git-kill-stuck",
+			"type": "shell",
+			"command": "sh",
+			"args": [
+				"-c",
+				"pkill -f 'git add -A' || true; pkill -f 'git commit' || true; rm -f .git/index.lock"
+			]
+		},
+		{
+			"label": "git-status-short",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short",
+				"--branch"
+			]
+		},
+		{
+			"label": "git-add-all-final",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"-A"
+			]
+		},
+		{
+			"label": "git-commit-final",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"Initial project upload"
+			]
+		}
+	]
+}
